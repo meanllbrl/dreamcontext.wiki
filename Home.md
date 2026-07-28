@@ -34,6 +34,7 @@
 - [Project Task Overrides](Project-Task-Overrides) — your task format, enforced and briefed
 - [Council Debates](Council-Debates) — multi-persona decisions
 - [Lab (Insights)](Lab-Insights) — curated metrics in the brain
+- [Automations](Automations) — scheduled headless runs that learn
 - [The Desktop App](The-Desktop-App) — one window, every project
 - [Obsidian Integration](Obsidian-Integration)
 

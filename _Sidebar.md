@@ -11,6 +11,7 @@
 - [Council Debates](Council-Debates)
 - [Memory Recall (BM25 over the curated corpus)](Memory-Recall)
 - [Lab (Insights)](Lab-Insights)
+- [Automations](Automations)
 - [Federation](Federation)
 - [Brain Cloud Sync](Brain-Cloud-Sync)
 - [Linked Repos](Linked-Repos)
