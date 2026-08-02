@@ -54,7 +54,7 @@ The corpus is deliberately narrower than "everything in `_dream_context/`":
 | `memory` | `_dream_context/core/2.memory.md` | 1 doc per H2 section (Decisions, Known Issues — LIFO section removed 2026-05-23) |
 | `changelog` | `_dream_context/core/CHANGELOG.json` | 1 doc per entry; body = `summary` + `description` + `references[]` joined |
 
-`0.soul.md`, `1.user.md`, the remaining core 3–6 files, `RELEASES.json`, and the sleep state are **intentionally not indexed.** They are always-loaded in the snapshot and belong to the deterministic tier. Recall is a complement to the snapshot, not a replacement. CHANGELOG joined the corpus 2026-05-23 because (a) the snapshot's tiered changelog block only surfaces the top 13 entries, so older history needs an on-demand path, and (b) `memory remember` now writes CHANGELOG entries directly, making CHANGELOG the durable home for quick-capture notes.
+`0.soul.md`, the per-person constitutions in `people/`, the remaining core 3–6 files, `RELEASES.json`, and the sleep state are **intentionally not indexed.** They are always-loaded in the snapshot and belong to the deterministic tier. Recall is a complement to the snapshot, not a replacement. CHANGELOG joined the corpus 2026-05-23 because (a) the snapshot's tiered changelog block only surfaces the top 13 entries, so older history needs an on-demand path, and (b) `memory remember` now writes CHANGELOG entries directly, making CHANGELOG the durable home for quick-capture notes.
 
 **CHANGELOG schema (2026-05-23 additions, all optional):**
 

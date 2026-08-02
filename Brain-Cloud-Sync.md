@@ -20,7 +20,7 @@ Two security invariants are non-negotiable. First, the token is **never embedded
 
 ### What is never pushed
 
-Every machine builds its own recall index, embeddings, and caches over the shared brain, all gitignored (`.brain-local.json`) and rebuilt after each pull, so per-machine derived state never pollutes the repo or breeds merge noise. Personal attribution rides the existing multi-people awareness (`1.user.md` `## People`, `person:<slug>` tags, changelog authors) rather than a per-person file namespace, so the brain stays one shared set of files instead of `task-alice.md` / `task-bob.md` forks.
+Every machine builds its own recall index, embeddings, and caches over the shared brain, all gitignored (`.brain-local.json`) and rebuilt after each pull, so per-machine derived state never pollutes the repo or breeds merge noise. Personal attribution rides the existing multi-people awareness (the `people/` roster and its per-person constitutions, `person:<slug>` tags, changelog authors) rather than a per-person file namespace, so the brain stays one shared set of files instead of `task-alice.md` / `task-bob.md` forks.
 
 ### Desktop integration
 

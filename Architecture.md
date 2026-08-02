@@ -11,7 +11,7 @@ Human brains don't store everything in one region. Your prefrontal cortex handle
 | Brain Region | dreamcontext | What it holds |
 |---|---|---|
 | Prefrontal cortex | `0.soul.md` | Identity, principles, rules, constraints |
-| Episodic memory | `1.user.md` | Your preferences, project conventions, workflow |
+| Episodic memory | `people/<name>.md` | Each person's preferences, communication style, workflow |
 | Semantic memory | `2.memory.md` | Decisions, known issues, technical context |
 | Sensory cortex | `3.style_guide_and_branding.md`, `4.tech_stack.md` | Style, tech stack, data structures |
 | Declarative memory | `features/` | Feature PRDs with user stories, acceptance criteria, constraints |
@@ -25,7 +25,9 @@ The `_dream_context/` directory is the implementation. Everything lives in your 
 
 **Soul** (`0.soul.md`) defines who the agent is when working on your project. Project identity, core principles, behavioral rules, constraints, and warnings. For example: *"Never use `require()` in this project"* or *"Always run tests before considering a change complete."* This is the most stable file. It changes rarely and sets the foundation for everything else.
 
-**User** (`1.user.md`) captures your preferences, communication style, and workflow conventions. For example: *"No em dashes in writing, restructure the sentence instead"* or *"Make decisions directly, don't ask for permission on clear choices."* Tech stack details go in their own extended core file. **User is about how you work, not what you work with.**
+**People** (`people/<name>.md`, with the roster in `people/people.json`) capture preferences, communication style, and workflow conventions — one constitution per person, not one file for whoever happens to be typing. For example: *"No em dashes in writing, restructure the sentence instead"* or *"Make decisions directly, don't ask for permission on clear choices."* Tech stack details go in their own extended core file. **A constitution is about how someone works, not what they work with.**
+
+Before v0.23 this was a single `1.user.md`. Upgrading migrates it: identity and preferences move into your constitution, and every other section is parked verbatim in `inbox/1.user-residue.md` for an agent to file — nothing is discarded, and nothing about who owns which section is guessed by code (see [Release History](Release-History)).
 
 **Memory** (`2.memory.md`) is the working log of technical decisions, known issues, and session-level learnings. For example: *"Chose Postgres over MongoDB because the data is highly relational"* or *"The auth middleware must run before rate limiting, not after."* It follows LIFO ordering (newest at top) and is the file that changes most frequently. The sleep cycle keeps it from growing out of control.
 
