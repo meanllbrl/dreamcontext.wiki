@@ -56,6 +56,28 @@ Three properties carry this design, and each is a decision rather than an implem
 
 Because the pattern lives in the manifest, it inherits the automation's privacy with no second switch to get wrong.
 
+### The flow graph is the manifest (v0.24.0)
+
+The Automations surface used to explain a job with a wall of prose. A job has a SHAPE, so a `## Flow` block (`automation-flow/v1`) in the manifest is parsed leniently and rendered as the detail screen's primary visual by a pure layout engine. `dreamcontext automations flow <slug>` prints the same graph in the terminal, and a manifest with no `## Flow` block still gets one **derived** from its schedule, prompt and review mode, so every job has a readable shape from the day it is created.
+
+Two constraints keep it honest. It is **descriptive of orchestration, never authority over it** — the executor is synchronous and spawn-free, so a graph cannot make a run do anything the prompt did not. And node kinds live in an **open registry with a generic fallback**, so an unknown kind degrades into a plain box and is surfaced, rather than breaking the run that referenced it. The graph is covered by the approval hash, appended last and omitted when absent, so every manifest written before the block existed still hashes byte-identically and does not spuriously re-prompt for approval.
+
+### Questions, not a review board (v0.24.0)
+
+A run that must ask a human used to answer on a board nobody was standing in front of. Questions now live at `automations/hitl/<slug>/<id>.json` and arrive **in the conversation you are already having**: the card renders inline in the chat stream and REPLACES the composer while it is open, so nobody can tell a `bypassPermissions` session to "just go ahead" with the question unresolved.
+
+There are two kinds, answered differently on purpose. A **flow-hitl** question is a run that stopped mid-flight; free text answers it and resumes that session. An **approval** question asks whether to trust a changed manifest and takes an explicit approve/reject — free text is refused in all three channels, because a human typing "no, this looks wrong" must never be read as consent.
+
+Capabilities stay behind the home boundary. A resumable session id runs with `bypassPermissions` and `automations/cache/` is brain-synced, so *which* sessions may be resumed is decided solely by a machine-local, 0600, runner-written binding file under `~/.dreamcontext/`, and the chat route gates every bypass+resume upgrade on that binding, keyed on the uuid rather than a client-supplied tag so it cannot be skipped by omitting a parameter. Telegram is **one bot per automation** for the same reason: a leaked token must not be able to answer a different automation's question.
+
+A connected bot also receives the run's **result**, not just its questions — the success headline, the failure reason, or the fact that a verdict is owed — gated on a run actually having happened, config re-read at send time so a mid-run `telegram off` is honored, and capped by code point so an emoji never splits at the cut. The run's preamble is told the connection exists (chat id only; the token stays machine-local and out of the prompt).
+
+### A fire that cannot run is owed, not lost (v0.24.0)
+
+A fire that arrives while the lock is busy is **enqueued** rather than dropped, at most one per automation, and the tick drains the queue before it evaluates dueness. A disabled automation's pending fire is re-parked rather than destroyed — toggling a job off for an hour must not silently cost you a run.
+
+Because approval is machine-local and shared automations have no cross-machine coordination, a second machine approving a shared job is the one accidental path to a duplicated `bypassPermissions` run. Every approval surface now says so first: the synced cache's run history is compared against this machine's own session-binding store, and a recent event whose session this machine never recorded is evidence the job already runs elsewhere. Private manifests return nothing (their cache never syncs, so a wiped binding store must not misread local history as a foreign machine), and unattributable events are skipped. It is advisory, never a block.
+
 ### Reading the run that actually happened
 
 The output document is a run's conclusion with the working thrown away, which is the wrong half the moment a run does something surprising. Every run records its claude session id, and the transcript is already on disk, so `automations session <slug>` replays it: turns, every tool call and its argument, which ones failed, the cost and turn count. The dashboard puts the same drill-in on every row of an automation's run history.
