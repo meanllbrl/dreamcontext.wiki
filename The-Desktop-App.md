@@ -32,6 +32,30 @@ Sleepy is a global-hotkey quick-capture companion: a transparent, always-on-top 
 - **The capture write is in-process, not a child CLI call.** Because a Finder-launched `.app` doesn't inherit your interactive-shell PATH, a spawned `dreamcontext memory remember` could resolve a stale global or none at all. Since the server *is* dreamcontext, it writes the CHANGELOG entry directly — failure-proof.
 - **Enrichment spawns `claude` through an interactive login shell (`-ilc`).** Tools added to PATH in `~/.zshrc` are invisible to a non-interactive shell, so a Finder-launched app got "command not found: claude" until the interactive-login flag was used.
 
+### The left drawer and the Team row (v0.41.9)
+
+The project section of the left drawer is one calm list: **Super Agent**, **New window**, and a **Team** row that opens to the AI Team members, each with its own picture. A number marks the member that is waiting on you. Folded, the Team row shows one summed ring and count and draws no member rows; opened, it shows the members. A click on a member never paints a blank page. Super's own head menu keeps *New session* and *Turn off* in a ⋯ menu. Cards on the Super stage have captioned buttons (*Minimise*, *Add a card* in the ⋯ menu), answer cards become low chips that reopen a closed card, and a finished answer drops its hover steps link.
+
+### Eco mode: long chats stay cheap (v0.41.9)
+
+A long chat costs more with every message. **Eco mode** is now one setting for this whole Mac, **on by default**, in Settings, Chat. It nudges a chat to move to a fresh one at 300k tokens and asks harder at 650k. A chat's own switch changes only that chat. Super's child chats follow the same setting, hear the hand-off nudge on time, and hand off into their own task.
+
+### Apps: a store, with sharing (v0.41.9)
+
+**Apps** is a store with two tabs, *My apps* and *Shared Apps*, icon-led shelves, and a product page that reads the app's README. An app can be **shared, installed, updated, kept as your own copy, or trashed** across accounts, from the Apps page or the CLI. Publishing is handed to Claude: the *Share* click opens a one-hour grant and Claude publishes with it, so there is no publish form. A publish writes a tagline and a *What's new* line, no longer drops a native source file the app compiles, and refuses to read a file that stays private. Every agent knows the app tools installed on this Mac and takes the answer from the app. A tool name alone never raises an agent's authority and holds only for its exact query. The Apps page uses the full width of the window.
+
+### Telegram bots for AI Team members (v0.41.9)
+
+Each AI Team member has **its own Telegram bot**, bound through the server hub. A manager bot in Settings pairs after you send it */start*, and a hands-free session can be opened from Telegram. Your messages typed on Telegram show as normal bubbles under a small chip, run cards say why they closed, and the *auto* Telegram-only mode ends only when you type a message on the Mac. The earlier channel per routine is retired. For the way a run's result and questions reach a bot, see [Automations](Automations).
+
+### Smaller changes in this release
+
+- **Routines run on time.** The scheduler runs them at normal priority and no project waits on another; a routine starts within a minute of its slot, and no card calls today's owed run “tomorrow”. `schedule --catchup` edits a routine's catch-up window without a new approval.
+- **Approval only for what comes from outside.** In the AI Team, only work that arrives from outside asks the owner for approval; the owner's own requests run straight through, and an AI Team approval is asked on the Super screen as an agenda row.
+- **Leftover processes are swept.** A job's leftover processes are cleaned up when its leader lives on after the job ended.
+- **Faster CLI start.** The CLI loads only the command it runs, and reuses compiled code on Node 22.8 and newer; the session snapshot and hook output are byte-for-byte the same.
+- **Design is a core skill** installed in every project and tool, and the engineering pack was folded into the build and review agents (v0.41.0).
+
 ### Continuous updates without Apple notarization
 
 The app updates continuously *without* an Apple Developer ID or the Tauri updater, because the entire delivery path is CLI/curl-driven — which never sets the `com.apple.quarantine` bit, so Gatekeeper's notarization check never fires (ad-hoc signing already satisfies Apple Silicon's must-be-signed rule). Two mechanisms make it work:
